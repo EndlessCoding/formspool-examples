@@ -1,0 +1,21 @@
+---
+// Zero-JS static Astro contact form powered by FormsPool (https://formspool.com)
+const endpoint = import.meta.env.PUBLIC_FORMSPOOL_URL || 'https://formspool.com/f/YOUR_FORM_ID'
+---
+
+<form action={endpoint} method="POST" class="contact-form">
+  <label>
+    Name
+    <input name="name" type="text" autocomplete="name" required />
+  </label>
+  <label>
+    Email
+    <input name="email" type="email" autocomplete="email" required />
+  </label>
+  <label>
+    Message
+    <textarea name="message" rows="5" required></textarea>
+  </label>
+  <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+  <button type="submit">Send Message</button>
+</form>
